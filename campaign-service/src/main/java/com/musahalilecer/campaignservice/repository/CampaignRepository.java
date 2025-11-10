@@ -1,7 +1,12 @@
 package com.musahalilecer.campaignservice.repository;
 
+import com.musahalilecer.campaignservice.dto.Request.CreateCampaignRequestDto;
+import com.musahalilecer.campaignservice.dto.Response.CampaignDetailResponseDto;
+import com.musahalilecer.campaignservice.dto.Response.CampaignResponseDto;
+import com.musahalilecer.campaignservice.dto.Response.CampaignSummaryResponseDto;
 import com.musahalilecer.campaignservice.model.entity.Campaign;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -9,10 +14,12 @@ import java.util.List;
 @Repository
 public interface CampaignRepository extends JpaRepository<Campaign, Long> {
 
-    Campaign findCampaignByTitle(String title);
+    Campaign findCampaignSummaryById(Long id);
+    Campaign findCampaignDetailById(Long id);
+    Campaign findByCampaignTitle(String campaignTitle);
     Campaign findCampaignById(Long id);
 
-    Campaign findCampaignByBank(String bankName);
+    List<Campaign> findCampaignByBank(String bankName);
     List<Campaign> findCampaignByCategory(String category);
 
 }

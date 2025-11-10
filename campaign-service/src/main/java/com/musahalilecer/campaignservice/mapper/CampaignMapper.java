@@ -61,10 +61,9 @@ public class CampaignMapper {
     }
 
     public static CampaignSummaryResponseDto toSummaryDto(Campaign campaign){
-        CampaignSummaryResponseDto campaignSummaryResponseDto = new CampaignSummaryResponseDto(
-                campaign.getId(),
-                campaign.getCampaignTitle()
-        );
+        CampaignSummaryResponseDto campaignSummaryResponseDto = new CampaignSummaryResponseDto();
+        campaignSummaryResponseDto.setId(campaign.getId());
+        campaignSummaryResponseDto.setCampaignTitle(campaign.getCampaignTitle());
         return campaignSummaryResponseDto;
     }
 
@@ -78,7 +77,7 @@ public class CampaignMapper {
 
     public static Campaign toCreateEntity(CreateCampaignRequestDto campaignRequestDto){
         Campaign campaign = new Campaign();
-        campaign.setCampaignTitle(campaignRequestDto.getCampaignName());
+        campaign.setCampaignTitle(campaignRequestDto.getCampaignTitle());
         campaign.setCampaignDescription(campaignRequestDto.getCampaingDescription());
         campaign.setCampaignCategory(toCategory(campaignRequestDto.getCampaignCategory().toString()));
         return campaign;

@@ -4,16 +4,16 @@ import java.util.Date;
 
 public class CreateCampaignRequestDto {
 
-    private String campaignName;
+    private String campaignTitle;
     private String campaingDescription;
     private String campaignCategory;
 
-    public String getCampaignName(){
-        return campaignName;
+    public String getCampaignTitle(){
+        return campaignTitle;
     }
 
-    public void setCampaignName(String campaignName){
-        this.campaignName = campaignName;
+    public void setCampaignTitle(String campaignName){
+        this.campaignTitle = campaignName;
     }
 
     public String getCampaingDescription(){

@@ -21,9 +21,5 @@ public class CampaignSummaryResponseDto {
         CampaignTitle = campaignTitle;
     }
 
-    public CampaignSummaryResponseDto(Long id, String campaignTitle){
-        this.id = id;
-        this.CampaignTitle = campaignTitle;
-    }
 
 }

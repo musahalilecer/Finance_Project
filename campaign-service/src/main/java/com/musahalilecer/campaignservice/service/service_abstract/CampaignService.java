@@ -1,4 +1,27 @@
 package com.musahalilecer.campaignservice.service.service_abstract;
 
+import com.musahalilecer.campaignservice.dto.Request.CreateBankRequestDto;
+import com.musahalilecer.campaignservice.dto.Request.CreateCampaignRequestDto;
+import com.musahalilecer.campaignservice.dto.Response.CampaignDetailResponseDto;
+import com.musahalilecer.campaignservice.dto.Response.CampaignResponseDto;
+import com.musahalilecer.campaignservice.dto.Response.CampaignSummaryResponseDto;
+import com.musahalilecer.campaignservice.model.entity.Campaign;
+
+import java.util.List;
+
 public interface CampaignService {
+
+    CampaignSummaryResponseDto findCampaignSummaryById(Long id);
+    CampaignDetailResponseDto findCampaignDetailById(Long id);
+    CampaignSummaryResponseDto findByCampaignTitle(String campaignTitle);
+    CampaignResponseDto findCampaignById(Long id);
+
+    List<CampaignResponseDto> findCampaignByBank(String bankName);
+    List<CampaignResponseDto> findCampaignByCategory(String category);
+
+    Campaign createCampaign(CreateCampaignRequestDto createBankRequestDto);
+    Campaign updateCampaign(Long id, CreateBankRequestDto createBankRequestDto);
+    void deleteCampaign(Long id);
+
+
 }

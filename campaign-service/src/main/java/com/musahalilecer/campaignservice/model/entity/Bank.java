@@ -18,8 +18,8 @@ public class Bank {
     @Column(name = "bank_logo")
     private String bankLogo;
 
-    @OneToMany(mappedBy = "bank", cascade = CascadeType.ALL, fetch = FetchType.LAZY)    @JoinColumn(name = "bank_id")
-    @Column(name = "campaigns")
+
+    @OneToMany(mappedBy = "bank", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Campaign> campaigns;
 
     public Long getId() {

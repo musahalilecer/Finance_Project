@@ -39,9 +39,10 @@ public class BankServiceImp implements BankService {
     }
 
     @Override
-    public BankResponseDto findBankByCode(String code) {
-        var bankByCode = bankRepository.findBankByCode(code);
-        return BankMapper.toResponseDto(bankByCode);
+    public Optional<BankResponseDto> findByBankCode(String code) {
+        // Optional<Bank> -> Optional<BankResponseDto>
+        return bankRepository.findByBankCode(code)
+                .map(BankMapper::toResponseDto);
     }
 
     @Override
@@ -58,12 +59,18 @@ public class BankServiceImp implements BankService {
 
     @Override
     public Bank createBank(CreateBankRequestDto createBankRequestDto) {
+        var bank = BankMapper.toCreateEntity(createBankRequestDto);
+        var savedBank = bankRepository.save(bank);
+        return savedBank;
+        /*
         Bank bank = new Bank();
         bank.setBankName(createBankRequestDto.getBankName());
         bank.setBankCode(createBankRequestDto.getBankCode());
         bank.setBankLogo(createBankRequestDto.getBankLogo());
         var savedBank = bankRepository.save(bank);
         return savedBank;
+
+         */
     }
 
     @Override

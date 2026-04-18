@@ -1,7 +1,8 @@
 package com.musahalilecer.campaignservice.service.service_implementation;
 
-import com.musahalilecer.campaignservice.dto.Request.CreateBankRequestDto;
 import com.musahalilecer.campaignservice.dto.Request.CreateCampaignRequestDto;
+import com.musahalilecer.campaignservice.dto.Request.UpdateBankRequestDto;
+import com.musahalilecer.campaignservice.dto.Request.UpdateCampaignRequestDto;
 import com.musahalilecer.campaignservice.dto.Response.CampaignDetailResponseDto;
 import com.musahalilecer.campaignservice.dto.Response.CampaignResponseDto;
 import com.musahalilecer.campaignservice.dto.Response.CampaignSummaryResponseDto;
@@ -23,6 +24,11 @@ public class CampaignServiceImp implements CampaignService {
 
     @Autowired
     private BankRepository bankRepository;
+
+    public List<CampaignResponseDto> getAllCampaigns(){
+        var campaigns = campaignRepository.findAll();
+        return campaigns.stream().map(CampaignMapper::campaignResponseDto).toList();
+    }
 
     @Override
     public CampaignSummaryResponseDto findCampaignSummaryById(Long id) {
@@ -49,20 +55,22 @@ public class CampaignServiceImp implements CampaignService {
     }
 
     @Override
-    public List<CampaignResponseDto> findCampaignByBank(String bankName) {
-        var findCampaignByBank = campaignRepository.findCampaignByBank(bankName);
+    public List<CampaignResponseDto> findByBank_BankName(String bankName) {
+        var findCampaignByBank = campaignRepository.findByBank_BankName(bankName);
         return findCampaignByBank.stream().map(CampaignMapper::campaignResponseDto).toList();
     }
 
     @Override
-    public List<CampaignResponseDto> findCampaignByCategory(String category) {
-        var findCampaignByCategory = campaignRepository.findCampaignByCategory(category);
-        for(Campaign campaign : findCampaignByCategory){
-            if(campaign.getActive().booleanValue() == Boolean.FALSE){
-                findCampaignByCategory.remove(campaign);
-            }
-        }
-        return findCampaignByCategory.stream().map(CampaignMapper::campaignResponseDto).toList();
+    public List<CampaignResponseDto> findByCampaignCategory(String category) {
+        // String -> enum dönüşümü yapılır, repository enum ile arar
+        var campaignCategory = CampaignMapper.toCategory(category);
+        var campaigns = campaignRepository.findByCampaignCategory(campaignCategory);
+
+        // ConcurrentModification riski olmadan sadece aktif olanları filtrele
+        return campaigns.stream()
+                .filter(c -> Boolean.TRUE.equals(c.getActive()))
+                .map(CampaignMapper::campaignResponseDto)
+                .toList();
     }
 
     @Override
@@ -82,10 +90,17 @@ public class CampaignServiceImp implements CampaignService {
         return savedCampaign;
     }
 
-
     @Override
-    public Campaign updateCampaign(Long id, CreateBankRequestDto createBankRequestDto) {
+    public Campaign updateCampaign(Long id, UpdateCampaignRequestDto updateBankRequestDto) {
         var findCampaignForUpdating = campaignRepository.findCampaignById(id);
+        findCampaignForUpdating.setCampaignTitle(updateBankRequestDto.getCampaignTitle());
+        findCampaignForUpdating.setCampaignDescription(updateBankRequestDto.getCampaignDescription());
+        findCampaignForUpdating.setCampaignCategory(
+                CampaignMapper.toCategory(updateBankRequestDto.getCampaignCategory())
+        );
+        findCampaignForUpdating.setActive(updateBankRequestDto.getActive());
+        findCampaignForUpdating.setStartDate(updateBankRequestDto.getStartDate());
+        findCampaignForUpdating.setEndDate(updateBankRequestDto.getEndDate());
         var updatedCampaign = campaignRepository.save(findCampaignForUpdating);
         return updatedCampaign;
     }
